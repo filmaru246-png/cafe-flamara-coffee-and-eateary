@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLAMARA Coffee & Eatery - Ultimate Live</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600;800&family=Orbitron:wght@500&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- VARIABLES & THEMES --- */
+        :root {
+            --primary: #C85526; /* Terracotta */
+            --secondary: #1A253A; /* Navy */
+            --bg-color: #FDFBF7;
+            --text-color: #2c3e50;
+            --card-bg: #ffffff;
+            --shadow-light: rgba(255,255,255,0.8);
+            --shadow-dark: rgba(0,0,0,0.1);
+        }
+
+        /* 10 TEMA WARNA */
+        [data-theme="midnight"] { --primary: #D4AF37; --secondary: #000000; --bg-color: #1a1a1a; --text-color: #e0e0e0; --card-bg: #2d2d2d; --shadow-light: rgba(255,255,255,0.05); --shadow-dark: rgba(0,0,0,0.5); }
+        [data-theme="coffee"] { --primary: #6F4E37; --secondary: #3E2723; --bg-color: #EFEBE9; --text-color: #4E342E; --card-bg: #ffffff; --shadow-light: rgba(255,255,255,0.9); --shadow-dark: rgba(62, 39, 35, 0.15); }
+        [data-theme="emerald"] { --primary: #2ECC71; --secondary: #0B3B24; --bg-color: #F0F9F4; --text-color: #145A32; --card-bg: #ffffff; --shadow-light: #ffffff; --shadow-dark: rgba(11, 59, 36, 0.1); }
+        [data-theme="ocean"] { --primary: #00B4D8; --secondary: #03045E; --bg-color: #CAF0F8; --text-color: #023E8A; --card-bg: #ffffff; --shadow-light: rgba(255,255,255,0.8); --shadow-dark: rgba(3, 4, 94, 0.1); }
+        [data-theme="sakura"] { --primary: #FF7096; --secondary: #590d22; --bg-color: #FFF0F3; --text-color: #590d22; --card-bg: #ffffff; --shadow-light: #ffffff; --shadow-dark: rgba(255, 112, 150, 0.2); }
+        [data-theme="violet"] { --primary: #7209B7; --secondary: #3A0CA3; --bg-color: #F3E5F5; --text-color: #311b92; --card-bg: #ffffff; --shadow-light: #ffffff; --shadow-dark: rgba(114, 9, 183, 0.15); }
+        [data-theme="red"] { --primary: #D90429; --secondary: #2B2D42; --bg-color: #EDF2F4; --text-color: #2B2D42; --card-bg: #ffffff; --shadow-light: #ffffff; --shadow-dark: rgba(43, 45, 66, 0.15); }
+        [data-theme="grey"] { --primary: #6c757d; --secondary: #212529; --bg-color: #f8f9fa; --text-color: #212529; --card-bg: #ffffff; --shadow-light: #ffffff; --shadow-dark: rgba(0,0,0,0.15); }
+        [data-theme="teal"] { --primary: #FF9F1C; --secondary: #2EC4B6; --bg-color: #CBF3F0; --text-color: #011627; --card-bg: #ffffff; --shadow-light: rgba(255,255,255,0.7); --shadow-dark: rgba(0,0,0,0.1); }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; transition: background-color 0.5s ease, color 0.5s ease; }
+        body, html { width: 100%; font-family: 'Poppins', sans-serif; background-color: var(--bg-color); color: var(--text-color); overflow-x: hidden; }
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+        /* --- NAVBAR & LOGO 3D --- */
+        nav {
+            background: rgba(26, 37, 58, 0.85); /* Dark Navy Glass */
+            padding: 0.5rem 5%; position: fixed; width: 100%; top: 0; z-index: 1000;
+            backdrop-filter: blur(10px); display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.1);
+            height: 90px;
+        }
+
+        .logo-container {
+            perspective: 1000px; /* Ruang 3D */
+            width: 70px; height: 70px;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        .logo-3d {
+            width: 60px; height: 60px;
+            border-radius: 50%; /* Membuat kotak putih jadi bulat */
+            border: 3px solid var(--primary);
+            background: white;
+            box-shadow: 
+                0 5px 0 #8e3b1a, /* Efek tebal koin */
+                0 10px 10px rgba(0,0,0,0.5); /* Bayangan */
+            /* ANIMASI BERPUTAR HORIZONTAL PERLAHAN */
+            animation: spinHorizontal 10s linear infinite;
+        }
+
+        @keyframes spinHorizontal {
+            0% { transform: rotateY(0deg); }
+            100% { transform: rotateY(360deg); }
+        }
+
+        .nav-links a { text-decoration: none; color: white; margin-left: 20px; font-weight: 600; text-transform: uppercase; font-size: 0.9rem; transition: 0.3s; }
+        .nav-links a:hover { color: var(--primary); }
+
+        /* --- RUNNING TEXT --- */
+        .running-text-container {
+            position: fixed; top: 90px; width: 100%; background: var(--primary); color: white; z-index: 999;
+            padding: 8px 0; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .marquee-content { display: inline-block; white-space: nowrap; animation: marquee 25s linear infinite; padding-left: 100%; font-weight: 600; font-size: 0.9rem; letter-spacing: 1px; }
+        @keyframes marquee { 0% { transform: translate(0, 0); } 100% { transform: translate(-100%, 0); } }
+
+        /* --- HERO SECTION (BACKGROUND CAFE) --- */
+        .hero {
+            height: 100vh; width: 100%; 
+            /* Background Image dengan Fallback */
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('bg-cafe.jpg');
+            background-size: cover; background-position: center; background-attachment: fixed;
+            display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: white;
+            position: relative; overflow: hidden;
+        }
+
+        /* --- ANIMASI TEKS FLAMARA (BERKIBAR & BERSINAR) --- */
+        .flamara-title {
+            font-size: 5rem; font-weight: 800; letter-spacing: 5px; margin-bottom: 20px; 
+            display: flex; justify-content: center; gap: 5px;
+        }
+        
+        .flamara-char {
+            display: inline-block;
+            color: white;
+            text-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            /* Animasi gabungan: Berkibar (Flutter) & Bersinar (Shine) */
+            animation: flutter 3s ease-in-out infinite, shine 6s ease-in-out infinite;
+        }
+
+        /* Efek Berkibar (Naik turun + rotasi sedikit) */
+        @keyframes flutter {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-15px) rotate(3deg); }
+            75% { transform: translateY(10px) rotate(-3deg); }
+        }
+
+        /* Efek Bersinar (Glow warna warni/putih) */
+        @keyframes shine {
+            0%, 80% { color: white; text-shadow: 0 5px 15px rgba(0,0,0,0.5); }
+            90% { color: #fff7e6; text-shadow: 0 0 20px #fff, 0 0 40px var(--primary); transform: scale(1.1); }
+            100% { color: white; text-shadow: 0 5px 15px rgba(0,0,0,0.5); }
+        }
+
+        .tagline { font-size: 1.5rem; letter-spacing: 5px; text-transform: uppercase; margin-bottom: 30px; color: #ddd; }
+
+        /* --- JAM DIGITAL & TANGGAL --- */
+        .live-clock-container {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.3);
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            animation: fadeIn 2s ease;
+        }
+        .date-display { font-size: 1.2rem; font-weight: 300; margin-bottom: 5px; color: #ffecd1; }
+        .time-display { font-family: 'Orbitron', sans-serif; font-size: 2.5rem; font-weight: bold; color: white; letter-spacing: 3px; text-shadow: 0 0 10px var(--primary); }
+
+        .owner-info { font-size: 1.1rem; margin-top: 20px; color: #ccc; }
+        .btn-cta { padding: 15px 50px; background: var(--primary); color: white; text-decoration: none; border-radius: 50px; font-weight: 700; transition: 0.3s; display: inline-block; margin-top: 20px; }
+        .btn-cta:hover { transform: translateY(-5px); box-shadow: 0 0 20px var(--primary); }
+
+        /* --- SIGNATURE SECTION --- */
+        .featured-section { padding: 100px 5% 50px; background: var(--bg-color); }
+        .featured-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; margin-top: 40px; }
+        
+        .featured-card {
+            background: var(--card-bg); border-radius: 30px; overflow: hidden;
+            box-shadow: 10px 10px 30px var(--shadow-dark), -10px -10px 30px var(--shadow-light);
+            border: 2px solid var(--primary); position: relative; transition: 0.4s;
+        }
+        .featured-card:hover { transform: translateY(-10px); }
+        
+        .featured-img-box { height: 300px; width: 100%; overflow: hidden; }
+        .featured-img-box img { width: 100%; height: 100%; object-fit: cover; transition: 0.8s; }
+        .featured-card:hover .featured-img-box img { transform: scale(1.1); }
+        
+        .badge { position: absolute; top: 20px; right: 20px; background: var(--primary); color: white; padding: 5px 15px; border-radius: 20px; font-weight: bold; z-index: 2; }
+        .featured-info { padding: 30px; text-align: center; }
+        .price { font-size: 1.5rem; color: var(--primary); font-weight: 800; display: block; margin-bottom: 20px; }
+        .order-btn { padding: 10px 20px; background: #25D366; color: white; border-radius: 10px; text-decoration: none; font-weight: bold; }
+
+        /* --- MENU SECTION --- */
+        .menu-section { padding: 60px 5%; }
+        .section-title { text-align: center; font-size: 2.5rem; color: var(--secondary); margin-bottom: 40px; }
+        .category-filter { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; }
+        .filter-btn { padding: 10px 25px; border: none; background: var(--card-bg); color: var(--text-color); border-radius: 20px; cursor: pointer; font-weight: 600; box-shadow: 3px 3px 10px var(--shadow-dark); transition: 0.3s; }
+        .filter-btn.active, .filter-btn:hover { background: var(--primary); color: white; transform: translateY(-3px); }
+        .menu-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+        .menu-card { background: var(--card-bg); border-radius: 15px; padding: 20px; box-shadow: 5px 5px 15px var(--shadow-dark); border-left: 4px solid var(--primary); display: flex; justify-content: space-between; align-items: center; }
+
+        /* --- THEME PANEL --- */
+        .theme-panel { position: fixed; right: -250px; top: 20%; width: 250px; background: var(--card-bg); padding: 20px; border-radius: 20px 0 0 20px; box-shadow: -5px 5px 20px rgba(0,0,0,0.2); z-index: 2000; transition: 0.4s; border: 1px solid var(--primary); }
+        .theme-panel.active { right: 0; }
+        .theme-toggle-btn { position: absolute; left: -50px; top: 20px; width: 50px; height: 50px; background: var(--primary); color: white; border-radius: 10px 0 0 10px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 1.5rem; }
+        .theme-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+        .theme-option { height: 40px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; color: white; font-weight: bold; text-align: center; }
+        
+        /* Tombol Fullscreen */
+        .fullscreen-btn { position: fixed; bottom: 30px; right: 30px; background: var(--primary); color: white; padding: 15px; border-radius: 50%; cursor: pointer; z-index: 2000; box-shadow: 0 5px 15px rgba(0,0,0,0.3); border: none; font-size: 1.2rem; transition: 0.3s; }
+        .fullscreen-btn:hover { transform: scale(1.1); background: var(--secondary); }
+
+        footer { background: var(--secondary); color: white; padding: 60px 5% 20px; text-align: center; border-top: 5px solid var(--primary); margin-top: 50px; }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            .flamara-title { font-size: 3.5rem; flex-wrap: wrap; }
+            .nav-links { display: none; }
+            .hero h1 { font-size: 3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- THEME PANEL -->
+    <div class="theme-panel" id="themePanel">
+        <div class="theme-toggle-btn" onclick="toggleThemePanel()"><i class="fas fa-cog fa-spin"></i></div>
+        <div style="margin-bottom:10px; font-weight:bold; color:var(--secondary);">Pilih Tema (10)</div>
+        <div class="theme-grid">
+            <div class="theme-option" style="background: #C85526;" onclick="setTheme('')">Original</div>
+            <div class="theme-option" style="background: #D4AF37;" onclick="setTheme('midnight')">Midnight</div>
+            <div class="theme-option" style="background: #6F4E37;" onclick="setTheme('coffee')">Coffee</div>
+            <div class="theme-option" style="background: #2ECC71;" onclick="setTheme('emerald')">Emerald</div>
+            <div class="theme-option" style="background: #00B4D8;" onclick="setTheme('ocean')">Ocean</div>
+            <div class="theme-option" style="background: #FF7096;" onclick="setTheme('sakura')">Sakura</div>
+            <div class="theme-option" style="background: #7209B7;" onclick="setTheme('violet')">Violet</div>
+            <div class="theme-option" style="background: #D90429;" onclick="setTheme('red')">Red</div>
+            <div class="theme-option" style="background: #6c757d;" onclick="setTheme('grey')">Minimal</div>
+            <div class="theme-option" style="background: #FF9F1C;" onclick="setTheme('teal')">Tropical</div>
+        </div>
+    </div>
+
+    <!-- FULL SCREEN BTN -->
+    <button class="fullscreen-btn" onclick="toggleFullScreen()"><i class="fas fa-expand"></i></button>
+
+    <!-- RUNNING TEXT -->
+    <div class="running-text-container">
+        <div class="marquee-content">
+            Selamat Datang di FLAMARA Coffee & Eatery  ✦  Signature: Almond Croissant & Blueberry Danish  ✦  Jl. Tidar  ✦  Open Daily  ✦  WhatsApp: 0822-2060-3165
+        </div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav>
+        <div class="logo-container">
+            <!-- LOGO KECIL: Bulat, 3D, Berputar Horizontal Perlahan -->
+            <img src="image (2).png" alt="Logo" class="logo-3d">
+        </div>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#signature">Signature</a>
+            <a href="#menu">Menu</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero">
+        
+        <!-- TEKS FLAMARA BERKIBAR & BERSINAR -->
+        <div class="flamara-title" id="animatedTitle">
+            <!-- Huruf akan di-generate oleh Javascript agar animasi per huruf -->
+            <span>F</span><span>L</span><span>A</span><span>M</span><span>A</span><span>R</span><span>A</span>
+        </div>
+        
+        <p class="tagline">Coffee & Eatery</p>
+
+        <!-- WIDGET JAM & TANGGAL (BARU) -->
+        <div class="live-clock-container">
+            <div class="date-display" id="dateDisplay">Senin, 1 Januari 2025</div>
+            <div class="time-display" id="timeDisplay">00:00:00</div>
+        </div>
+
+        <div class="owner-info">
+            <i class="fas fa-user-tie"></i> Owner: <strong>Kevin</strong> &nbsp;|&nbsp; <i class="fas fa-map-marker-alt"></i> Jl. Tidar
+        </div>
+        
+        <a href="#signature" class="btn-cta">Lihat Signature</a>
+    </section>
+
+    <!-- SIGNATURE SECTION -->
+    <section id="signature" class="featured-section">
+        <h2 class="section-title">Signature Pastry</h2>
+        <div class="featured-grid">
+            <!-- Almond -->
+            <div class="featured-card">
+                <div class="badge"><i class="fas fa-crown"></i> FAVORITE</div>
+                <div class="featured-img-box">
+                    <img src="image.png" alt="Almond Croissant" onerror="this.src='https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=800'">
+                </div>
+                <div class="featured-info">
+                    <h3>Almond Croissant</h3>
+                    <span class="price">Rp 25.000</span>
+                    <a href="https://wa.me/6282220603165?text=Order%20Almond%20Croissant" class="order-btn">
+                        <i class="fab fa-whatsapp"></i> Order
+                    </a>
+                </div>
+            </div>
+            <!-- Blueberry -->
+            <div class="featured-card">
+                <div class="badge"><i class="fas fa-star"></i> BEST SELLER</div>
+                <div class="featured-img-box">
+                    <img src="image (1).png" alt="Blueberry Danish" onerror="this.src='https://images.unsplash.com/photo-1509440159596-0249088772ff?w=800'">
+                </div>
+                <div class="featured-info">
+                    <h3>Blueberry Danish</h3>
+                    <span class="price">Rp 25.000</span>
+                    <a href="https://wa.me/6282220603165?text=Order%20Blueberry%20Danish" class="order-btn">
+                        <i class="fab fa-whatsapp"></i> Order
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MENU LIST -->
+    <section id="menu" class="menu-section">
+        <h2 class="section-title">Menu Lengkap</h2>
+        <div class="category-filter">
+            <button class="filter-btn active" onclick="filterMenu('all')">All</button>
+            <button class="filter-btn" onclick="filterMenu('coffee')">Coffee</button>
+            <button class="filter-btn" onclick="filterMenu('non-coffee')">Non-Coffee</button>
+            <button class="filter-btn" onclick="filterMenu('frappe')">Frappe</button>
+            <button class="filter-btn" onclick="filterMenu('main')">Main Course</button>
+            <button class="filter-btn" onclick="filterMenu('appetizer')">Appetizer</button>
+        </div>
+        <div class="menu-container" id="menuContainer"></div>
+    </section>
+
+    <!-- FOOTER -->
+    <section id="contact">
+        <footer>
+            <h2>FLAMARA</h2>
+            <p>Jl. Tidar | Owner: Kevin</p>
+            <p style="margin-top:10px; font-weight:bold; color:var(--primary);">WA: 0822-2060-3165</p>
+            <br>
+            <small>&copy; 2025 Flamara Coffee.</small>
+        </footer>
+    </section>
+
+    <script>
+        // --- ANIMASI TEKS FLAMARA BERKIBAR (Manual Split) ---
+        const titleContainer = document.getElementById('animatedTitle');
+        const textStr = "FLAMARA";
+        titleContainer.innerHTML = '';
+        textStr.split('').forEach((char, index) => {
+            const span = document.createElement('span');
+            span.innerText = char;
+            span.className = 'flamara-char';
+            // Delay animasi agar bergelombang (berkibar)
+            span.style.animationDelay = `${index * 0.1}s, ${index * 0.2}s`; 
+            titleContainer.appendChild(span);
+        });
+
+        // --- JAM & TANGGAL REALTIME ---
+        function updateClock() {
+            const now = new Date();
+            const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+            const months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+            
+            const dayName = days[now.getDay()];
+            const dateNum = now.getDate();
+            const monthName = months[now.getMonth()];
+            const year = now.getFullYear();
+            
+            const h = String(now.getHours()).padStart(2, '0');
+            const m = String(now.getMinutes()).padStart(2, '0');
+            const s = String(now.getSeconds()).padStart(2, '0');
+
+            document.getElementById('dateDisplay').innerText = `${dayName}, ${dateNum} ${monthName} ${year}`;
+            document.getElementById('timeDisplay').innerText = `${h}:${m}:${s}`;
+        }
+        setInterval(updateClock, 1000);
+        updateClock(); // Run immediately
+
+        // --- MENU DATA ---
+        const menuItems = [
+            { name: "V60", price: "20k", category: "manual" },
+            { name: "Vietnam Drip", price: "20k", category: "manual" },
+            { name: "Vanilla Oat Latte", price: "28k", category: "coffee" },
+            { name: "Hazelnut Oat Latte", price: "28k", category: "coffee" },
+            { name: "Aren Latte", price: "20k", category: "coffee" },
+            { name: "Pandan Latte", price: "24k", category: "coffee" },
+            { name: "Pistachio Latte", price: "24k", category: "coffee" },
+            { name: "Vanilla Latte", price: "24k", category: "coffee" },
+            { name: "Butterscotch Sea Salt", price: "26k", category: "coffee" },
+            { name: "Chocolate Frappe", price: "32k", category: "frappe" },
+            { name: "Matcha Frappe", price: "32k", category: "frappe" },
+            { name: "Strawberry Frappe", price: "32k", category: "frappe" },
+            { name: "Matcha Latte", price: "22k", category: "non-coffee" },
+            { name: "Double Choco", price: "22k", category: "non-coffee" },
+            { name: "Cookies and Cream", price: "24k", category: "non-coffee" },
+            { name: "French Fries", price: "20k", category: "appetizer" },
+            { name: "Risol Mayo", price: "12k", category: "appetizer" },
+            { name: "Cireng", price: "10k", category: "appetizer" },
+            { name: "Nasi Goreng", price: "24k", category: "main" },
+            { name: "Pindang Iga", price: "38k", category: "main" },
+            { name: "Chicken Rice", price: "20k", category: "main" },
+            { name: "Beef Rice", price: "32k", category: "main" },
+            { name: "Ikan Nyat-nyat", price: "30k", category: "main" }
+        ];
+
+        const menuContainer = document.getElementById('menuContainer');
+        function renderMenu(cat) {
+            menuContainer.innerHTML = '';
+            const items = cat === 'all' ? menuItems : menuItems.filter(i => i.category === cat);
+            items.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'menu-card';
+                card.innerHTML = `
+                    <div><strong>${item.name}</strong></div>
+                    <div style="display:flex;align-items:center;gap:10px;">
+                        <span style="color:var(--primary);font-weight:bold;">${item.price}</span>
+                        <a href="https://wa.me/6282220603165?text=Order%20${item.name}" style="color:#25D366;font-size:1.2rem;"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                `;
+                menuContainer.appendChild(card);
+            });
+        }
+        function filterMenu(cat) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+            renderMenu(cat);
+        }
+        renderMenu('all');
+
+        // --- THEME & FULLSCREEN ---
+        function toggleThemePanel() { document.getElementById('themePanel').classList.toggle('active'); }
+        function setTheme(name) {
+            if(name) document.documentElement.setAttribute('data-theme', name);
+            else document.documentElement.removeAttribute('data-theme');
+        }
+        function toggleFullScreen() {
+            if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+            else if (document.exitFullscreen) document.exitFullscreen();
+        }
+    </script>
+</body>
+</html>
